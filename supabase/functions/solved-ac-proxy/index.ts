@@ -29,10 +29,22 @@ Deno.serve(async (req) => {
         // Build the target URL: solved.ac API + path (which includes query params)
         const targetUrl = `${SOLVED_AC_API}${targetPath}`;
 
+        const clientId = Deno.env.get("SOLVEDAC_CLIENT_ID");
+        const clientSecret = Deno.env.get("SOLVEDAC_CLIENT_SECRET");
+
+        if (!clientId || !clientSecret) {
+            return new Response(
+                JSON.stringify({ error: "Server misconfigured: missing solved.ac client credentials" }),
+                { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+            );
+        }
+
         const response = await fetch(targetUrl, {
             headers: {
                 "User-Agent": "CoTe-Coach/1.0",
                 "Accept": "application/json",
+                "x-client-id": clientId,
+                "x-client-secret": clientSecret,
             },
         });
 

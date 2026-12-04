@@ -17,7 +17,7 @@ export default defineConfig(() => {
     },
     server: {
       proxy: {
-        '/api/v3': {
+        '/api/v4': {
           target: 'https://solved.ac',
           changeOrigin: true,
         },
