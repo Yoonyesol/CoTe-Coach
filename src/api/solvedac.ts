@@ -7,7 +7,7 @@ const SUPABASE_PROXY_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/so
 
 // Axios instance for local development (Vite proxy)
 const solvedAcApi = axios.create({
-  baseURL: '/api/v3'
+  baseURL: '/api/v4'
 });
 
 /**

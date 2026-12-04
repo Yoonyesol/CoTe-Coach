@@ -1,7 +1,7 @@
 // Follow this file to set up https://supabase.com/docs/guides/functions/getting-started
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
-const SOLVED_AC_API = "https://solved.ac/api/v3";
+const SOLVED_AC_API = "https://solved.ac/api/v4";
 
 const corsHeaders = {
     "Access-Control-Allow-Origin": "*",
