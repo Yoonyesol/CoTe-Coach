@@ -85,6 +85,7 @@ function App() {
     const syncData = async () => {
       setIsDataLoading(true);
       isDataLoadingRef.current = true;
+      const syncStartedAt = performance.now();
 
       // Safety timeout for data synchronization (4 seconds)
       // Uses ref instead of state to avoid stale closure issue
@@ -98,7 +99,7 @@ function App() {
             "서버 상태가 원활하지 않아 데이터 동기화가 지연되고 있습니다. 캐시된 데이터를 표시합니다."
           );
         }
-      }, 4000);
+      }, 10000);
 
       try {
         // If user is logged in, prioritize Supabase data
@@ -136,6 +137,7 @@ function App() {
           );
         }
       } finally {
+        console.log(`[App] Data sync finished in ${Math.round(performance.now() - syncStartedAt)}ms`);
         clearTimeout(dataTimeout);
         isDataLoadingRef.current = false;
         setIsDataLoading(false);
