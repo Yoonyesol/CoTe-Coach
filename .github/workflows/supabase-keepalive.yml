@@ -1,0 +1,30 @@
+name: Supabase Keep Alive
+
+# 무료 플랜의 7일 비활성 일시정지를 막기 위해 이틀에 한 번 DB를 가볍게 조회한다.
+on:
+  schedule:
+    # 매 홀수일 00:00 UTC (한국시간 09:00). 월말 31일 -> 1일 구간에도 최대 3일 간격.
+    - cron: "0 0 */2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Supabase (profiles, limit 1)
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            "$SUPABASE_URL/rest/v1/profiles?select=id&limit=1")
+          echo "HTTP $status"
+          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            echo "Keep-alive ping failed"
+            exit 1
+          fi
